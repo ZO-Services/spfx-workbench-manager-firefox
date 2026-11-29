@@ -1,6 +1,6 @@
 {
     "name": "SPFX Workbench Manager",
-    "description": "Chrome Extension to manage your SharePoint workbench.",
+    "description": "Firefox Extension to manage your SharePoint workbench.",
     "version": "1.2",
     "manifest_version": 3,
     "icons": {
@@ -9,7 +9,16 @@
         "128": "./128.png"
     },
     "background": {
-        "service_worker": "./background.js"
+        "scripts": ["background.js"]
+    },
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "spfx-workbench-manager@zoservices.net",
+            "strict_min_version": "140.0",
+            "data_collection_permissions": {
+                "required": ["none"]
+            }
+        }
     },
     "options_page": "./options.html",
     "action": {
